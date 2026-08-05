@@ -1,8 +1,11 @@
 # Netlify 构建配置
 # 本仓库是 blogdown(Hugo) 站点：content/post 下已有 knit 好的 .html，
 # 构建时只需运行 hugo，无需 R 环境。
-# 注意：不指定 HUGO_VERSION（避免 mise 从 GitHub 下载触发 API 限流），
-# 使用 Netlify 构建镜像预装的 Hugo。
+#
+# 为什么构建命令直接下载 Hugo：
+# - 指定 HUGO_VERSION 时 Netlify 用 mise 走 api.github.com 下载 → 共享 IP 被限流(403)
+# - 不指定时 Netlify 镜像未预装 hugo → command not found
+# - releases/download 是静态文件(不限流)，故在构建命令里直接下载并运行
 [build]
-  command = "hugo"
+  command = "curl -sL https://github.com/gohugoio/hugo/releases/download/v0.164.0/hugo_extended_0.164.0_linux-amd64.tar.gz | tar xz && chmod +x hugo && ./hugo"
   publish = "public"
