@@ -1,10 +1,8 @@
 # Netlify 构建配置
 # 本仓库是 blogdown(Hugo) 站点：content/post 下已有 knit 好的 .html，
 # 构建时只需运行 hugo，无需 R 环境。
+# 注意：不指定 HUGO_VERSION（避免 mise 从 GitHub 下载触发 API 限流），
+# 使用 Netlify 构建镜像预装的 Hugo。
 [build]
   command = "hugo"
   publish = "public"
-
-# 锁定 Hugo 版本，与本地构建环境一致，避免版本差异导致构建结果不同
-[build.environment]
-  HUGO_VERSION = "0.164.0"
