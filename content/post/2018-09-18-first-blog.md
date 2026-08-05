@@ -4,7 +4,7 @@ author: 王致远
 date: '2018-09-18'
 slug: first-blog
 categories:
-  - 个人
+  - 生活随思
 tags:
   - 思考
 ---
