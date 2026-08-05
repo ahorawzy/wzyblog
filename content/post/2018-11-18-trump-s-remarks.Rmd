@@ -4,7 +4,7 @@ author: ZhiYuan Wang
 date: '2018-11-18'
 slug: trump-s-remarks
 categories:
-  - 个人
+  - 生活随思
 tags:
   - 思考
 ---

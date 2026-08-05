@@ -4,8 +4,8 @@ author: 王致远
 date: '2018-12-10'
 slug: read-supply-chain-management
 categories:
-  - 读书
-  - 思维模式
+  - 读书电影音乐
+  - 生活随思
 tags:
   - 读书笔记
 ---

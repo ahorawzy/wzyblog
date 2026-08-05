@@ -5,7 +5,7 @@ date: '2018-10-25'
 slug: latex-formula
 categories:
   - R语言
-  - 博客
+  - 电脑技术
 tags:
   - 解决方案
 ---

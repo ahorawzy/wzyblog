@@ -4,7 +4,7 @@ author: 王致远
 date: '2020-01-14'
 slug: transcad-get-start
 categories:
-  - TransCAD
+  - 专业
 tags:
   - 学习总结
 ---

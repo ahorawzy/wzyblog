@@ -4,7 +4,7 @@ author: 王致远
 date: '2019-05-14'
 slug: read-animal-farm
 categories:
-  - 读书
+  - 读书电影音乐
 tags:
   - 读书笔记
 ---

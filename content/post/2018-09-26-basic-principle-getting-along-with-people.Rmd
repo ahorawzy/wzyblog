@@ -4,7 +4,7 @@ author: 王致远
 date: '2018-09-26'
 slug: basic-principle-getting-along-with-people
 categories:
-  - 读书
+  - 读书电影音乐
 tags:
   - 读书笔记
   - 《人性的弱点》

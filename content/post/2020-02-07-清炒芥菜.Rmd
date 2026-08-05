@@ -4,7 +4,7 @@ author: 王致远
 date: '2020-02-07'
 slug: 清炒芥菜
 categories:
-  - 菜单
+  - 生活随思
 tags:
   - 解决方案
 ---

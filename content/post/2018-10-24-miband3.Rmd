@@ -4,7 +4,7 @@ author: 王致远
 date: '2018-10-24'
 slug: miband3
 categories:
-  - 个人
+  - 生活随思
 tags:
   - 感受
 ---

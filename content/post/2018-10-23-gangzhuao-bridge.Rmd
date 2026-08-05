@@ -4,7 +4,7 @@ author: 王致远
 date: '2018-10-23'
 slug: gangzhuao-bridge
 categories:
-  - 电影
+  - 读书电影音乐
 tags:
   - 超级工程
   - 思考
