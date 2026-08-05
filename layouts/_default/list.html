@@ -1,0 +1,23 @@
+{{ partial "header.html" . }}
+
+{{if not .IsHome }}
+<h1>{{ .Title | markdownify }}</h1>
+{{ end }}
+
+{{ .Content }}
+
+{{/* 首页直接列出全部文章（新 Hugo 下 .Data.Pages 在首页只返回顶层 section，需改用 .Site.RegularPages）；
+     非首页（post/分类/标签列表）保持原 .Data.Pages 逻辑 */}}
+{{ $pages := .Data.Pages }}
+{{ if .IsHome }}{{ $pages = where .Site.RegularPages "Section" "!=" "" }}{{ end }}
+
+<ul>
+  {{ range $pages }}
+  <li>
+    <span class="date">{{ .Date.Format "2006/01/02" }}</span>
+    <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+  </li>
+  {{ end }}
+</ul>
+
+{{ partial "footer.html" . }}

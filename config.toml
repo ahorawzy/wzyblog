@@ -1,0 +1,67 @@
+baseurl = "https://www.wzyblog.top/"
+locale = "zh-cn"
+title = "Website of ZhiYuan Wang"
+theme = "hugo-xmin"
+googleAnalytics = ""
+disqusShortname = ""
+#ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_files$", "_cache$"]
+ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$","\\.knit\\.md$","\\.utf8\\.md$"]
+enableEmoji = true
+hasCJKLanguage = true
+
+[permalinks]
+    post = "/post/:year/:month/:day/:slug/"
+    note = "/note/:year/:month/:day/:slug/"
+
+[[menu.main]]
+    name = "主页"
+    url = "/"
+    weight = 1
+[[menu.main]]
+    name = "关于我"
+    url = "/about/"
+    weight = 4
+[[menu.main]]
+    name = "分类"
+    url = "/categories/"
+    weight = 2
+[[menu.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 3
+[[menu.main]]
+    name = "链接"
+    url = "/friendly_links/"
+    weight = 5
+[[menu.main]]
+    name = "订阅"
+    url = "/index.xml"
+
+[params]
+    description = "A website built through Hugo and blogdown."
+    footer = "&copy; ZhiYuan Wang 2018~2021"
+    
+    highlightjsVersion = "9.11.0"
+    highlightjsCDN = "https://cdnjs.cloudflare.com"
+    highlightjsLang = ["r", "yaml"]
+    highlightjsTheme = "Atelier Forest Light"
+
+    MathJaxCDN = "https://cdnjs.cloudflare.com"
+    MathJaxVersion = "2.7.1"
+
+[params.logo]
+    url = "logo.png"
+    width = 50
+    height = 50
+    alt = "Logo"
+
+# 解决旧content下html文件安全策略
+[security]
+  allowContent = ['text/html', 'text/markdown']
+
+# goldmark允许markdown内原生HTML（解决Raw HTML omitted警告，链接/首页html标签正常显示）
+[markup.goldmark.renderer]
+  unsafe = true
+
+# 屏蔽相关警告日志（可选）
+ignoreLogs = ['warning-goldmark-raw-html']

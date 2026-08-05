@@ -1,0 +1,16 @@
+# R / RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Hugo 构建产物（Netlify 云端生成，无需提交）
+public/
+.hugo_build.lock
+
+# WorkBuddy 项目数据（本地记忆，不上传）
+.workbuddy/
+
+# 系统文件
+.DS_Store
+Thumbs.db

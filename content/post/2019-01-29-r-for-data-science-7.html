@@ -1,0 +1,442 @@
+---
+title: 学习《R for Data Science》(7)——Relation Data
+author: 王致远
+date: '2019-01-29'
+slug: r-for-data-science-7
+categories:
+  - R语言
+tags:
+  - 学习总结
+output:
+  blogdown::html_page:
+    toc: true
+---
+
+
+<div id="TOC">
+<ul>
+<li><a href="#nycflights13">nycflights13数据集</a></li>
+<li><a href="#keys-">Keys 主键</a></li>
+<li><a href="#mutating-joins">Mutating Joins</a><ul>
+<li><a href="#inner-join">inner join</a></li>
+<li><a href="#outer-join">outer join</a></li>
+<li><a href="#duplicate-keys">duplicate keys</a></li>
+<li><a href="#dplyrmerge">dplyr中函数和merge函数的对应关系</a></li>
+</ul></li>
+<li><a href="#filtering-joins">Filtering joins</a></li>
+<li><a href="#join-problems">Join problems</a></li>
+<li><a href="#set-operations">Set operations</a></li>
+</ul>
+</div>
+
+<p>涉及到多个表的数据分析任务。</p>
+<p>关系型数据的三个动词：</p>
+<ul>
+<li>mutating joins，通过一个表中相匹配的观测向另一个表中添加变量；</li>
+<li>filtering joins，通过一个表中的观测筛选另一个表中的观测；</li>
+<li>set operations，将观测视为集合的元素。</li>
+</ul>
+<pre class="r"><code>library(tidyverse)
+library(nycflights13)</code></pre>
+<div id="nycflights13" class="section level2">
+<h2>nycflights13数据集</h2>
+<p>flights查询航班信息</p>
+<pre class="r"><code>flights</code></pre>
+<pre><code>## # A tibble: 336,776 x 19
+##     year month   day dep_time sched_dep_time dep_delay arr_time
+##    &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;int&gt;          &lt;int&gt;     &lt;dbl&gt;    &lt;int&gt;
+##  1  2013     1     1      517            515         2      830
+##  2  2013     1     1      533            529         4      850
+##  3  2013     1     1      542            540         2      923
+##  4  2013     1     1      544            545        -1     1004
+##  5  2013     1     1      554            600        -6      812
+##  6  2013     1     1      554            558        -4      740
+##  7  2013     1     1      555            600        -5      913
+##  8  2013     1     1      557            600        -3      709
+##  9  2013     1     1      557            600        -3      838
+## 10  2013     1     1      558            600        -2      753
+## # ... with 336,766 more rows, and 12 more variables: sched_arr_time &lt;int&gt;,
+## #   arr_delay &lt;dbl&gt;, carrier &lt;chr&gt;, flight &lt;int&gt;, tailnum &lt;chr&gt;,
+## #   origin &lt;chr&gt;, dest &lt;chr&gt;, air_time &lt;dbl&gt;, distance &lt;dbl&gt;, hour &lt;dbl&gt;,
+## #   minute &lt;dbl&gt;, time_hour &lt;dttm&gt;</code></pre>
+<p>airlines查询航空公司及其缩写</p>
+<pre class="r"><code>airlines</code></pre>
+<pre><code>## # A tibble: 16 x 2
+##    carrier name                       
+##    &lt;chr&gt;   &lt;chr&gt;                      
+##  1 9E      Endeavor Air Inc.          
+##  2 AA      American Airlines Inc.     
+##  3 AS      Alaska Airlines Inc.       
+##  4 B6      JetBlue Airways            
+##  5 DL      Delta Air Lines Inc.       
+##  6 EV      ExpressJet Airlines Inc.   
+##  7 F9      Frontier Airlines Inc.     
+##  8 FL      AirTran Airways Corporation
+##  9 HA      Hawaiian Airlines Inc.     
+## 10 MQ      Envoy Air                  
+## 11 OO      SkyWest Airlines Inc.      
+## 12 UA      United Air Lines Inc.      
+## 13 US      US Airways Inc.            
+## 14 VX      Virgin America             
+## 15 WN      Southwest Airlines Co.     
+## 16 YV      Mesa Airlines Inc.</code></pre>
+<p>airports查询机场，用faa标识</p>
+<pre class="r"><code>airports</code></pre>
+<pre><code>## # A tibble: 1,458 x 8
+##    faa   name                   lat    lon   alt    tz dst   tzone        
+##    &lt;chr&gt; &lt;chr&gt;                &lt;dbl&gt;  &lt;dbl&gt; &lt;int&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;        
+##  1 04G   Lansdowne Airport     41.1  -80.6  1044    -5 A     America/New_~
+##  2 06A   Moton Field Municip~  32.5  -85.7   264    -6 A     America/Chic~
+##  3 06C   Schaumburg Regional   42.0  -88.1   801    -6 A     America/Chic~
+##  4 06N   Randall Airport       41.4  -74.4   523    -5 A     America/New_~
+##  5 09J   Jekyll Island Airpo~  31.1  -81.4    11    -5 A     America/New_~
+##  6 0A9   Elizabethton Munici~  36.4  -82.2  1593    -5 A     America/New_~
+##  7 0G6   Williams County Air~  41.5  -84.5   730    -5 A     America/New_~
+##  8 0G7   Finger Lakes Region~  42.9  -76.8   492    -5 A     America/New_~
+##  9 0P2   Shoestring Aviation~  39.8  -76.6  1000    -5 U     America/New_~
+## 10 0S9   Jefferson County In~  48.1 -123.    108    -8 A     America/Los_~
+## # ... with 1,448 more rows</code></pre>
+<p>planes查询飞机，用tailnum标识</p>
+<pre class="r"><code>planes</code></pre>
+<pre><code>## # A tibble: 3,322 x 9
+##    tailnum  year type      manufacturer  model  engines seats speed engine
+##    &lt;chr&gt;   &lt;int&gt; &lt;chr&gt;     &lt;chr&gt;         &lt;chr&gt;    &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt; 
+##  1 N10156   2004 Fixed wi~ EMBRAER       EMB-1~       2    55    NA Turbo~
+##  2 N102UW   1998 Fixed wi~ AIRBUS INDUS~ A320-~       2   182    NA Turbo~
+##  3 N103US   1999 Fixed wi~ AIRBUS INDUS~ A320-~       2   182    NA Turbo~
+##  4 N104UW   1999 Fixed wi~ AIRBUS INDUS~ A320-~       2   182    NA Turbo~
+##  5 N10575   2002 Fixed wi~ EMBRAER       EMB-1~       2    55    NA Turbo~
+##  6 N105UW   1999 Fixed wi~ AIRBUS INDUS~ A320-~       2   182    NA Turbo~
+##  7 N107US   1999 Fixed wi~ AIRBUS INDUS~ A320-~       2   182    NA Turbo~
+##  8 N108UW   1999 Fixed wi~ AIRBUS INDUS~ A320-~       2   182    NA Turbo~
+##  9 N109UW   1999 Fixed wi~ AIRBUS INDUS~ A320-~       2   182    NA Turbo~
+## 10 N110UW   1999 Fixed wi~ AIRBUS INDUS~ A320-~       2   182    NA Turbo~
+## # ... with 3,312 more rows</code></pre>
+<p>weather给出所有机场每小时的天气信息</p>
+<p>只需要知道每一对表通过什么键连接即可</p>
+<ul>
+<li>flights connects to planes via a single variable, tailnum.</li>
+<li>flights connects to airlines through the carrier variable.</li>
+<li>flights connects to airports in two ways: via the origin and dest variables.</li>
+<li>flights connects to weather via origin (the location), and year, month, day and hour (the time).</li>
+</ul>
+</div>
+<div id="keys-" class="section level2">
+<h2>Keys 主键</h2>
+<p>主键是唯一标识每一个观测的变量或变量组。</p>
+<p>鉴定主键是否唯一标识的方法：</p>
+<pre class="r"><code>planes %&gt;% 
+  count(tailnum) %&gt;% 
+  filter(n &gt; 1)</code></pre>
+<pre><code>## # A tibble: 0 x 2
+## # ... with 2 variables: tailnum &lt;chr&gt;, n &lt;int&gt;</code></pre>
+<pre class="r"><code>weather %&gt;% 
+  count(year, month, day, hour, origin) %&gt;% 
+  filter(n &gt; 1)</code></pre>
+<pre><code>## # A tibble: 3 x 6
+##    year month   day  hour origin     n
+##   &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;chr&gt;  &lt;int&gt;
+## 1  2013    11     3     1 EWR        2
+## 2  2013    11     3     1 JFK        2
+## 3  2013    11     3     1 LGA        2</code></pre>
+<p>如果一个表中没有一个显式化的主键，可以使用代理主键，以用来追踪过滤前后的数据差异。使用mutate()。</p>
+<p>一个主键和一个外键构成一对关系,relation。</p>
+</div>
+<div id="mutating-joins" class="section level2">
+<h2>Mutating Joins</h2>
+<p>将两个表中的变量合并。首先通过键来匹配观测，再将变量从一个表复制到另一个表。</p>
+<p>增加的变量默认放在最右边。创建一个窄表。</p>
+<pre class="r"><code>flights2 &lt;- flights %&gt;% 
+  select(year:day, hour, origin, dest, tailnum, carrier)
+flights2</code></pre>
+<pre><code>## # A tibble: 336,776 x 8
+##     year month   day  hour origin dest  tailnum carrier
+##    &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;  
+##  1  2013     1     1     5 EWR    IAH   N14228  UA     
+##  2  2013     1     1     5 LGA    IAH   N24211  UA     
+##  3  2013     1     1     5 JFK    MIA   N619AA  AA     
+##  4  2013     1     1     5 JFK    BQN   N804JB  B6     
+##  5  2013     1     1     6 LGA    ATL   N668DN  DL     
+##  6  2013     1     1     5 EWR    ORD   N39463  UA     
+##  7  2013     1     1     6 EWR    FLL   N516JB  B6     
+##  8  2013     1     1     6 LGA    IAD   N829AS  EV     
+##  9  2013     1     1     6 JFK    MCO   N593JB  B6     
+## 10  2013     1     1     6 LGA    ORD   N3ALAA  AA     
+## # ... with 336,766 more rows</code></pre>
+<p>例如，想将航空公司全名添加到表中</p>
+<pre class="r"><code>flights2 %&gt;%
+  select(-origin, -dest) %&gt;% 
+  left_join(airlines, by = &quot;carrier&quot;)</code></pre>
+<pre><code>## # A tibble: 336,776 x 7
+##     year month   day  hour tailnum carrier name                    
+##    &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;                   
+##  1  2013     1     1     5 N14228  UA      United Air Lines Inc.   
+##  2  2013     1     1     5 N24211  UA      United Air Lines Inc.   
+##  3  2013     1     1     5 N619AA  AA      American Airlines Inc.  
+##  4  2013     1     1     5 N804JB  B6      JetBlue Airways         
+##  5  2013     1     1     6 N668DN  DL      Delta Air Lines Inc.    
+##  6  2013     1     1     5 N39463  UA      United Air Lines Inc.   
+##  7  2013     1     1     6 N516JB  B6      JetBlue Airways         
+##  8  2013     1     1     6 N829AS  EV      ExpressJet Airlines Inc.
+##  9  2013     1     1     6 N593JB  B6      JetBlue Airways         
+## 10  2013     1     1     6 N3ALAA  AA      American Airlines Inc.  
+## # ... with 336,766 more rows</code></pre>
+<p>相当于</p>
+<pre class="r"><code>merge(flights2,airlines,by=&quot;carrier&quot;) %&gt;% as.tibble()</code></pre>
+<pre><code>## # A tibble: 336,776 x 9
+##    carrier  year month   day  hour origin dest  tailnum name             
+##    &lt;chr&gt;   &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;            
+##  1 9E       2013     2     5     8 JFK    RDU   N8698A  Endeavor Air Inc.
+##  2 9E       2013     8    23    19 JFK    PIT   N926XJ  Endeavor Air Inc.
+##  3 9E       2013     6     2     8 JFK    MSP   N925XJ  Endeavor Air Inc.
+##  4 9E       2013    10    26    19 JFK    CVG   N928XJ  Endeavor Air Inc.
+##  5 9E       2013     7     7    20 JFK    PHL   &lt;NA&gt;    Endeavor Air Inc.
+##  6 9E       2013     2    18    15 JFK    DCA   N910XJ  Endeavor Air Inc.
+##  7 9E       2013     1    19    18 JFK    MSP   N935XJ  Endeavor Air Inc.
+##  8 9E       2013    12    19    19 JFK    PIT   N604LR  Endeavor Air Inc.
+##  9 9E       2013     5    26    18 JFK    PIT   N906XJ  Endeavor Air Inc.
+## 10 9E       2013     5    29     9 JFK    PHL   N601XJ  Endeavor Air Inc.
+## # ... with 336,766 more rows</code></pre>
+<p>创建两个样例表</p>
+<pre class="r"><code>x &lt;- tribble(
+  ~key, ~val_x,
+     1, &quot;x1&quot;,
+     2, &quot;x2&quot;,
+     3, &quot;x3&quot;
+)
+y &lt;- tribble(
+  ~key, ~val_y,
+     1, &quot;y1&quot;,
+     2, &quot;y2&quot;,
+     4, &quot;y3&quot;
+)</code></pre>
+<div id="inner-join" class="section level3">
+<h3>inner join</h3>
+<p>在两张表中找出共有观测</p>
+<pre class="r"><code>x %&gt;% 
+  inner_join(y, by = &quot;key&quot;)</code></pre>
+<pre><code>## # A tibble: 2 x 3
+##     key val_x val_y
+##   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;
+## 1     1 x1    y1   
+## 2     2 x2    y2</code></pre>
+<p>没有匹配的行不会包含在结果中。</p>
+</div>
+<div id="outer-join" class="section level3">
+<h3>outer join</h3>
+<ul>
+<li>left join包含所有x的观测；</li>
+<li>right join包含所有y的观测；</li>
+<li>full join包含所有x和y的观测；</li>
+</ul>
+</div>
+<div id="duplicate-keys" class="section level3">
+<h3>duplicate keys</h3>
+<p>当只有一个表中有重复键时：可以向一个一对多关系的表中添加额外信息</p>
+<pre class="r"><code>x &lt;- tribble(
+  ~key, ~val_x,
+     1, &quot;x1&quot;,
+     2, &quot;x2&quot;,
+     2, &quot;x3&quot;,
+     1, &quot;x4&quot;
+)
+y &lt;- tribble(
+  ~key, ~val_y,
+     1, &quot;y1&quot;,
+     2, &quot;y2&quot;
+)
+left_join(x, y, by = &quot;key&quot;)</code></pre>
+<pre><code>## # A tibble: 4 x 3
+##     key val_x val_y
+##   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;
+## 1     1 x1    y1   
+## 2     2 x2    y2   
+## 3     2 x3    y2   
+## 4     1 x4    y1</code></pre>
+<p>当两个表中都有重复键时，会得到所有可能结果的笛卡尔积</p>
+<pre class="r"><code>x &lt;- tribble(
+  ~key, ~val_x,
+     1, &quot;x1&quot;,
+     2, &quot;x2&quot;,
+     2, &quot;x3&quot;,
+     3, &quot;x4&quot;
+)
+y &lt;- tribble(
+  ~key, ~val_y,
+     1, &quot;y1&quot;,
+     2, &quot;y2&quot;,
+     2, &quot;y3&quot;,
+     3, &quot;y4&quot;
+)
+left_join(x, y, by = &quot;key&quot;)</code></pre>
+<pre><code>## # A tibble: 6 x 3
+##     key val_x val_y
+##   &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt;
+## 1     1 x1    y1   
+## 2     2 x2    y2   
+## 3     2 x2    y3   
+## 4     2 x3    y2   
+## 5     2 x3    y3   
+## 6     3 x4    y4</code></pre>
+</div>
+<div id="dplyrmerge" class="section level3">
+<h3>dplyr中函数和merge函数的对应关系</h3>
+<ul>
+<li>inner_join(x, y) = merge(x, y)</li>
+<li>left_join(x, y) = merge(x, y, all.x = TRUE)</li>
+<li>right_join(x, y) = merge(x, y, all.y = TRUE)</li>
+<li>full_join(x, y) = merge(x, y, all.x = TRUE, all.y = TRUE)</li>
+</ul>
+<p>dplyr中的函数含义更明确，速度更快，并且行的顺序不会错乱。</p>
+</div>
+</div>
+<div id="filtering-joins" class="section level2">
+<h2>Filtering joins</h2>
+<p>过滤型连接不会改变变量，而是改变观测。</p>
+<ul>
+<li>semi_join(x, y) keeps all observations in x that have a match in y.</li>
+<li>anti_join(x, y) drops all observations in x that have a match in y.</li>
+</ul>
+<p>例如：找到了最受欢迎的十个机场</p>
+<pre class="r"><code>top_dest &lt;- flights %&gt;%
+  count(dest, sort = TRUE) %&gt;%
+  head(10)
+top_dest</code></pre>
+<pre><code>## # A tibble: 10 x 2
+##    dest      n
+##    &lt;chr&gt; &lt;int&gt;
+##  1 ORD   17283
+##  2 ATL   17215
+##  3 LAX   16174
+##  4 BOS   15508
+##  5 MCO   14082
+##  6 CLT   14064
+##  7 SFO   13331
+##  8 FLL   12055
+##  9 MIA   11728
+## 10 DCA    9705</code></pre>
+<p>筛选去往这十个机场的航班</p>
+<pre class="r"><code>flights %&gt;% 
+  filter(dest %in% top_dest$dest)</code></pre>
+<pre><code>## # A tibble: 141,145 x 19
+##     year month   day dep_time sched_dep_time dep_delay arr_time
+##    &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;int&gt;          &lt;int&gt;     &lt;dbl&gt;    &lt;int&gt;
+##  1  2013     1     1      542            540         2      923
+##  2  2013     1     1      554            600        -6      812
+##  3  2013     1     1      554            558        -4      740
+##  4  2013     1     1      555            600        -5      913
+##  5  2013     1     1      557            600        -3      838
+##  6  2013     1     1      558            600        -2      753
+##  7  2013     1     1      558            600        -2      924
+##  8  2013     1     1      558            600        -2      923
+##  9  2013     1     1      559            559         0      702
+## 10  2013     1     1      600            600         0      851
+## # ... with 141,135 more rows, and 12 more variables: sched_arr_time &lt;int&gt;,
+## #   arr_delay &lt;dbl&gt;, carrier &lt;chr&gt;, flight &lt;int&gt;, tailnum &lt;chr&gt;,
+## #   origin &lt;chr&gt;, dest &lt;chr&gt;, air_time &lt;dbl&gt;, distance &lt;dbl&gt;, hour &lt;dbl&gt;,
+## #   minute &lt;dbl&gt;, time_hour &lt;dttm&gt;</code></pre>
+<p>使用semi_join，保留在y中有记录的x</p>
+<pre class="r"><code>flights %&gt;% 
+  semi_join(top_dest)</code></pre>
+<pre><code>## Joining, by = &quot;dest&quot;</code></pre>
+<pre><code>## # A tibble: 141,145 x 19
+##     year month   day dep_time sched_dep_time dep_delay arr_time
+##    &lt;int&gt; &lt;int&gt; &lt;int&gt;    &lt;int&gt;          &lt;int&gt;     &lt;dbl&gt;    &lt;int&gt;
+##  1  2013     1     1      542            540         2      923
+##  2  2013     1     1      554            600        -6      812
+##  3  2013     1     1      554            558        -4      740
+##  4  2013     1     1      555            600        -5      913
+##  5  2013     1     1      557            600        -3      838
+##  6  2013     1     1      558            600        -2      753
+##  7  2013     1     1      558            600        -2      924
+##  8  2013     1     1      558            600        -2      923
+##  9  2013     1     1      559            559         0      702
+## 10  2013     1     1      600            600         0      851
+## # ... with 141,135 more rows, and 12 more variables: sched_arr_time &lt;int&gt;,
+## #   arr_delay &lt;dbl&gt;, carrier &lt;chr&gt;, flight &lt;int&gt;, tailnum &lt;chr&gt;,
+## #   origin &lt;chr&gt;, dest &lt;chr&gt;, air_time &lt;dbl&gt;, distance &lt;dbl&gt;, hour &lt;dbl&gt;,
+## #   minute &lt;dbl&gt;, time_hour &lt;dttm&gt;</code></pre>
+<p>anti_join是反向操作：去掉y中有记录的x。anti_join在检验被删掉记录时很有用。</p>
+<p>下例找到了很多没有在planes里有记录的flights。</p>
+<pre class="r"><code>flights %&gt;%
+  anti_join(planes, by = &quot;tailnum&quot;) %&gt;%
+  count(tailnum, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 722 x 2
+##    tailnum     n
+##    &lt;chr&gt;   &lt;int&gt;
+##  1 &lt;NA&gt;     2512
+##  2 N725MQ    575
+##  3 N722MQ    513
+##  4 N723MQ    507
+##  5 N713MQ    483
+##  6 N735MQ    396
+##  7 N0EGMQ    371
+##  8 N534MQ    364
+##  9 N542MQ    363
+## 10 N531MQ    349
+## # ... with 712 more rows</code></pre>
+</div>
+<div id="join-problems" class="section level2">
+<h2>Join problems</h2>
+<ol style="list-style-type: decimal">
+<li>根据对数据的理解来寻找主键，而不是根据唯一标识原则；</li>
+<li>确认主键没有缺失值；</li>
+<li>确认外键在其他表中有对应主键，使用anti_join()。</li>
+<li>如果有缺失，需要仔细考虑是内连接还是外连接。</li>
+</ol>
+</div>
+<div id="set-operations" class="section level2">
+<h2>Set operations</h2>
+<p>集合操作需要x和y有相同变量。</p>
+<ul>
+<li>intersect(x,y)</li>
+<li>union(x,y)</li>
+<li>setdiff(x,y)</li>
+</ul>
+<pre class="r"><code>df1 &lt;- tribble(
+  ~x, ~y,
+   1,  1,
+   2,  1
+)
+df2 &lt;- tribble(
+  ~x, ~y,
+   1,  1,
+   1,  2
+)
+df1</code></pre>
+<pre><code>## # A tibble: 2 x 2
+##       x     y
+##   &lt;dbl&gt; &lt;dbl&gt;
+## 1     1     1
+## 2     2     1</code></pre>
+<pre class="r"><code>df2</code></pre>
+<pre><code>## # A tibble: 2 x 2
+##       x     y
+##   &lt;dbl&gt; &lt;dbl&gt;
+## 1     1     1
+## 2     1     2</code></pre>
+<pre class="r"><code>intersect(df1, df2)</code></pre>
+<pre><code>## # A tibble: 1 x 2
+##       x     y
+##   &lt;dbl&gt; &lt;dbl&gt;
+## 1     1     1</code></pre>
+<pre class="r"><code>union(df1, df2)</code></pre>
+<pre><code>## # A tibble: 3 x 2
+##       x     y
+##   &lt;dbl&gt; &lt;dbl&gt;
+## 1     2     1
+## 2     1     1
+## 3     1     2</code></pre>
+<pre class="r"><code>setdiff(df1, df2)</code></pre>
+<pre><code>## # A tibble: 1 x 2
+##       x     y
+##   &lt;dbl&gt; &lt;dbl&gt;
+## 1     2     1</code></pre>
+<p>保留df1中不一样的</p>
+<pre class="r"><code>setdiff(df2, df1)</code></pre>
+<pre><code>## # A tibble: 1 x 2
+##       x     y
+##   &lt;dbl&gt; &lt;dbl&gt;
+## 1     1     2</code></pre>
+<p>保留df2中不一样的</p>
+</div>

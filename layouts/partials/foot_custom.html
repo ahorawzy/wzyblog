@@ -1,0 +1,11 @@
+{{/* 代码高亮：原 bootcss 已停运，改用 cdnjs；此前 foot_custom 覆盖主题后缺失 JS 加载器，这里补回 */}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/r.min.js"></script>
+<script>hljs.configure({languages: []}); hljs.initHighlightingOnLoad();</script>
+
+{{/* 数学公式：math-code.js 负责把 $...$ 转义为 \(...\)；MathJax 2.7.1 原 bootcss 已停运，改用 cdnjs */}}
+<script src="https://yihui.name/js/math-code.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+
+{{/* 图片自动居中 */}}
+<script async src="https://yihui.name/js/center-img.js"></script>
