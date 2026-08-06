@@ -22,7 +22,7 @@ AI Agent和模型不同，模型有点像背后的算法，AI Agent有点像IDE�
 2. opencode是开源软件，不用担心未来不支持，而且身边已经有一些小伙伴在用opencode+skills，所以排在第二位。
 3. TRAE本来应该能排在opencode前面，结果我发现我们单位的网在上班时间没法加载抖音登录界面，只有下班了才能登陆，那就暂排在第三位置。
 4. codex对中国的使用环境不是很友好，虽然可以接入deepseek API，但各种界面都是英文的，中文要梯子才能设置，在单位很难连上。所以排在倒数第二位。
-5. 首先claude code首先排除，因为对中国IP的限制很多，发现即封号，我又不是非用它不可，首先排除。
+5. claude code最容易排除，因为对中国IP的限制很多，发现即封号，我又不是非用它不可，首先排除。
 
 
 综上，我应该学习的Agent顺序应该是Work Buddy > opencode > TRAE > codex > claude code。
