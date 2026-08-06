@@ -7,7 +7,6 @@ categories:
   - R语言
 tags:
   - 数据结构
-  - 思考
 ---
 
 ```{r echo=FALSE}

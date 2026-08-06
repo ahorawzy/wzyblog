@@ -6,8 +6,7 @@ slug: split-and-conquer-3
 categories:
   - R语言
 tags:
-  - 分而治之的策略
-  - 思考
+  - 算法
 ---
 
 ```{r echo=FALSE}

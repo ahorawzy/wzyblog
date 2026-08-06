@@ -8,7 +8,7 @@ categories:
 tags:
   - leaflet
   - 学习总结
-  - r包
+  - R包
 ---
 
 ```{r}

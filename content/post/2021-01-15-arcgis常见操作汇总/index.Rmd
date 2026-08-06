@@ -5,7 +5,8 @@ date: '2021-01-15'
 slug: arcgis常见操作汇总
 categories:
   - GIS
-tags: []
+tags: 
+  - GIS
 output:
   blogdown::html_page:
     toc: true

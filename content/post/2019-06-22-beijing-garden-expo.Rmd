@@ -5,8 +5,7 @@ date: '2019-06-22'
 slug: beijing-garden-expo
 categories:
   - 旅游
-tags:
-  - 旅游
+tags: []
 ---
 
 从三月份知道北京要举办世园会，我就决定在离开北京之前一定要去一次，所以世园会和秦皇岛一样，都在我的毕业待完成清单里。今天是毕业典礼，而我昨晚毅然决定今天翘了毕业典礼，去游世园会，个中原因不再细说。Take full control of my life.

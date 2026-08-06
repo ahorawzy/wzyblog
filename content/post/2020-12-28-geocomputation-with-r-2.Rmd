@@ -5,7 +5,9 @@ date: '2020-12-28'
 slug: geocomputation-with-r-geographic-data-in-r
 categories:
   - R语言
-tags: []
+tags: 
+  - GIS
+  - R包
 output:
   blogdown::html_page:
     toc: true

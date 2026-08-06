@@ -6,7 +6,7 @@ slug: learn-stringr
 categories:
   - R语言
 tags:
-  - r包
+  - R包
   - 学习总结
   - 数据结构
 output:

@@ -6,8 +6,7 @@ slug: bunch-files-operate
 categories:
   - R语言
 tags:
-  - 泛函
-  - 思考
+  - apply函数族
   - 数据结构
   - 解决方案
 ---

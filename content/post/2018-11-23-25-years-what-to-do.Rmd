@@ -6,7 +6,6 @@ slug: 25-years-what-to-do
 categories:
   - 生活随思
 tags:
-  - 思考
   - 学习总结
   - 转载
 ---

@@ -5,8 +5,7 @@ date: '2018-10-21'
 slug: yinghuozhisen
 categories:
   - 读书电影音乐
-tags:
-  - 感受
+tags: []
 ---
 
 《萤火之森》是一部2011年的日本动漫，导演是大森贵弘。
