@@ -5,8 +5,6 @@ date: '2018-10-17'
 slug: traffic-flow-literature-review-1
 categories:
   - 北交时期
-tags:
-  - 学习总结
 ---
 
 本篇文章服务于我的硕士毕业论文以及与之相关的准备投寄的小论文，也许可能也可以为未来在这方面更多的研究做积累。

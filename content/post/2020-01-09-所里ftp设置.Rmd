@@ -5,8 +5,6 @@ date: '2020-01-09'
 slug: 所里ftp设置
 categories:
   - 电脑技术
-tags:
-  - 解决方案
 ---
 
 FXP 是File Exchange Protocol（文件交换协议）的英文简称，而中文简称为“文传协议”。用于Internet上的控制文件的双向传输。

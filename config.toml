@@ -26,16 +26,16 @@ hasCJKLanguage = true
     url = "/categories/"
     weight = 2
 [[menu.main]]
-    name = "标签"
-    url = "/tags/"
-    weight = 3
-[[menu.main]]
     name = "链接"
     url = "/friendly_links/"
     weight = 5
 [[menu.main]]
     name = "订阅"
     url = "/index.xml"
+
+# 只保留分类 taxonomy，禁用标签（文章不用 tags，/tags/ 页面不再生成）
+[taxonomies]
+    category = "categories"
 
 [params]
     description = "A website built through Hugo and blogdown."

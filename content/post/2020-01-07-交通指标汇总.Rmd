@@ -5,8 +5,6 @@ date: '2020-01-07'
 slug: 交通指标汇总
 categories:
   - 专业
-tags:
-  - 学习总结
 output:
   blogdown::html_page:
     toc: true

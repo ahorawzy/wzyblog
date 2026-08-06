@@ -5,8 +5,6 @@ date: '2018-12-25'
 slug: reading-r-for-data-science-3
 categories:
   - R语言
-tags:
-  - 学习总结
 output:
   blogdown::html_page:
     toc: true

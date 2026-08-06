@@ -5,8 +5,6 @@ date: '2020-01-14'
 slug: transcad-get-start
 categories:
   - 专业
-tags:
-  - 学习总结
 ---
 
 # 1. 菜单项

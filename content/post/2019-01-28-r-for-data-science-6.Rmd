@@ -5,8 +5,6 @@ date: '2019-01-28'
 slug: r-for-data-science-6
 categories:
   - R语言
-tags:
-  - 学习总结
 output:
   blogdown::html_page:
     toc: true

@@ -6,8 +6,6 @@ slug: read-supply-chain-management
 categories:
   - 读书电影音乐
   - 生活随思
-tags:
-  - 读书笔记
 ---
 
 本思维模式主要来源于《采购与供应链管理——一个实践者的角度》这本书。

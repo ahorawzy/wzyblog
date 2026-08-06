@@ -5,10 +5,6 @@ date: '2018-09-30'
 slug: learn-stringr
 categories:
   - R语言
-tags:
-  - R包
-  - 学习总结
-  - 数据结构
 output:
   blogdown::html_page:
     toc: true

@@ -5,8 +5,6 @@ date: '2019-01-19'
 slug: biref-history-of-chinese-philosophy
 categories:
   - 读书电影音乐
-tags:
-  - 读书笔记
 ---
 
 *由于本书前半部分（先秦哲学）是在纸质书上看的，后半部分是在kindle上看的，所以摘抄只有后半部分的。前半部分已看过多边，印象深刻，所留到以后再重读。*

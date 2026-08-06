@@ -5,8 +5,6 @@ date: '2018-09-26'
 slug: basic-principle-getting-along-with-people
 categories:
   - 读书电影音乐
-tags:
-  - 读书笔记
 ---
 
 最近闲暇时候在读《人性的弱点》一书，作者卡耐基。

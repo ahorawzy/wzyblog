@@ -5,9 +5,6 @@ date: '2018-09-27'
 slug: solution-to-rstudio-break-down
 categories:
   - R语言
-tags:
-  - RStudio
-  - 解决方案
 ---
 
 Rsutdio是我最喜爱的软件之一。它已经不仅仅是一个IDE了，而且能够在里面做实验、写报告、开发报告模板、写博客、做幻灯片（目前还不会）。Rstudio的Git也相当好用，简化了在Git命令行里面的操作。

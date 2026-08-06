@@ -5,7 +5,6 @@ date: '2018-10-03'
 slug: the-legend-of-1900
 categories:
   - 读书电影音乐
-tags: []
 ---
 
 ## 背景

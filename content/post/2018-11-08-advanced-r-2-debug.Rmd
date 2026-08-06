@@ -5,8 +5,6 @@ date: '2018-11-08'
 slug: advanced-r-2-debug
 categories:
   - R语言
-tags:
-  - 学习总结
 ---
 
 调试是一门用来解决代码中意想不到的错误的艺术和科学。

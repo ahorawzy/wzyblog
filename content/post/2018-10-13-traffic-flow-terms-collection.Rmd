@@ -5,8 +5,6 @@ date: '2018-10-13'
 slug: traffic-flow-terms-collection
 categories:
   - 北交时期
-tags:
-  - 学习总结
 ---
 
 ## 1. 套话

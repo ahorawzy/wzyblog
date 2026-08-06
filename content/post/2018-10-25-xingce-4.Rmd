@@ -5,8 +5,6 @@ date: '2018-10-25'
 slug: xingce-4
 categories:
   - 北交时期
-tags:
-  - 学习总结
 ---
 
 # 1. 金融学

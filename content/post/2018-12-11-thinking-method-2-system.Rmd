@@ -5,9 +5,6 @@ date: '2018-12-11'
 slug: thinking-method-2-system
 categories:
   - 生活随思
-tags:
-  - 读书笔记
-  - 学习总结
 ---
 
 本文主要来源于《系统之美》一书。

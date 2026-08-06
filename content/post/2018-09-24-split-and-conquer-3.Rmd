@@ -5,8 +5,6 @@ date: '2018-09-24'
 slug: split-and-conquer-3
 categories:
   - R语言
-tags:
-  - 算法
 ---
 
 ```{r echo=FALSE}

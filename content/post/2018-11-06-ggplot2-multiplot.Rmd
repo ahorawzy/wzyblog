@@ -5,8 +5,6 @@ date: '2018-11-06'
 slug: ggplot2-multiplot
 categories:
   - R语言
-tags:
-  - 解决方案
 ---
 
 在网上找到一个函数，能够很好地解决ggplot2一页多图，函数如下：

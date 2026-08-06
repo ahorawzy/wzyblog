@@ -5,8 +5,6 @@ date: '2018-11-08'
 slug: advanced-r-3-oo
 categories:
   - R语言
-tags:
-  - 学习总结
 ---
 
 # 面向对象

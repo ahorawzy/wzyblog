@@ -5,8 +5,6 @@ date: '2019-04-23'
 slug: learn-shiny
 categories:
   - R语言
-tags:
-  - 学习总结
 output:
   blogdown::html_page:
     toc: true

@@ -5,8 +5,6 @@ date: '2019-01-30'
 slug: r-for-data-science-8
 categories:
   - R语言
-tags:
-  - 学习总结
 ---
 
 ```{r message=FALSE,warning=FALSE}

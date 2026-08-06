@@ -5,8 +5,6 @@ date: '2019-03-05'
 slug: fill-up-na-using-interpolation
 categories:
   - R语言
-tags:
-  - 解决方案
 ---
 
 今天解决了一个很重要的问题——对交通流序列插补缺失值。去年此时，我是用手工方法插补的，非常笨拙。这次要实现对所有交调站的自动化插补。

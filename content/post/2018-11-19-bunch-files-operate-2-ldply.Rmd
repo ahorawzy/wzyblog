@@ -5,8 +5,6 @@ date: '2018-11-19'
 slug: bunch-files-operate-2-ldply
 categories:
   - R语言
-tags:
-  - 解决方案
 ---
 
 (本博客中使用的数据已全部替换为随机数)

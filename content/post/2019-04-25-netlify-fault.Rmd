@@ -5,8 +5,6 @@ date: '2019-04-25'
 slug: netlify-fault
 categories:
   - 电脑技术
-tags:
-  - 解决方案
 ---
 
 前两天格式化电脑后，原来的Rstudio和各类设置都没有了，需要重新设置，本篇博客记录下收拾的顺序，以便下次参考。

@@ -5,7 +5,6 @@ date: '2019-03-06'
 slug: aerial-china
 categories:
   - 读书电影音乐
-tags: []
 ---
 
 ## 四川

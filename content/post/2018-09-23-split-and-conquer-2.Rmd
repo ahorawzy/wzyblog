@@ -5,10 +5,6 @@ date: '2018-09-23'
 slug: split-and-conquer-2
 categories:
   - R语言
-tags:
-  - 算法
-  - R包
-  - 学习总结
 ---
 
 ```{r echo=FALSE}

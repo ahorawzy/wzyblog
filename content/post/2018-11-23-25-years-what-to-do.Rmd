@@ -5,9 +5,6 @@ date: '2018-11-23'
 slug: 25-years-what-to-do
 categories:
   - 生活随思
-tags:
-  - 学习总结
-  - 转载
 ---
 
 知乎上关于25岁做什么可以在五年后受益匪浅的讨论：
