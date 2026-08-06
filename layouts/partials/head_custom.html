@@ -1,2 +1,20 @@
 {{/* highlight.js 样式：原 cdn.bootcss.com 已停运，改用 cdnjs */}}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
+{{/* 夜间模式：变量与全站暗色覆盖（必须先于 home.css 加载） */}}
+<link rel="stylesheet" href="{{ "/css/dark.css" | relURL }}">
+{{/* 防闪烁：CSS 生效前恢复用户主题偏好（全站生效） */}}
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('wzy-theme');
+    if (t !== 'dark' && t !== 'light') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+{{/* 主页专用样式：仅首页加载（layouts/index.html 使用） */}}
+{{ if .IsHome }}
+<link rel="stylesheet" href="{{ "/css/home.css" | relURL }}">
+{{ end }}

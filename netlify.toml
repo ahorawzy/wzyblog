@@ -6,6 +6,8 @@
 # - 指定 HUGO_VERSION 时 Netlify 用 mise 走 api.github.com 下载 → 共享 IP 被限流(403)
 # - 不指定时 Netlify 镜像未预装 hugo → command not found
 # - releases/download 是静态文件(不限流)，故在构建命令里直接下载并运行
+# - python3 scripts/gen_contrib.py：生成主页"写作足迹"方块图数据（基于文章日期），
+#   必须在 ./hugo 之前运行，保证 static/data/contrib.json 为最新
 [build]
-  command = "curl -sL https://github.com/gohugoio/hugo/releases/download/v0.164.0/hugo_extended_0.164.0_linux-amd64.tar.gz | tar xz && chmod +x hugo && ./hugo"
+  command = "curl -sL https://github.com/gohugoio/hugo/releases/download/v0.164.0/hugo_extended_0.164.0_linux-amd64.tar.gz | tar xz && chmod +x hugo && python3 scripts/gen_contrib.py && ./hugo"
   publish = "public"

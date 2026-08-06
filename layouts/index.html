@@ -1,0 +1,104 @@
+{{ partial "header.html" . }}
+
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+  <span id="theme-icon">🌙</span>
+</button>
+
+<main class="home">
+
+  <!-- 个人横幅 -->
+  <section class="card home-hero">
+    <div class="hero-content">{{ .Content }}</div>
+    <div class="hero-stats">
+      {{ $pages := where .Site.RegularPages "Section" "!=" "" }}
+      {{ $firstY := "" }}{{ $lastY := "" }}
+      {{ range first 1 $pages.ByDate }}{{ $firstY = .Date.Year }}{{ end }}
+      {{ range last 1 $pages.ByDate }}{{ $lastY = .Date.Year }}{{ end }}
+      <span class="stat"><b>{{ len $pages }}</b> 篇文章</span>
+      <span class="stat"><b>{{ len .Site.Taxonomies.categories }}</b> 个分类</span>
+      <span class="stat"><b>{{ $firstY }}–{{ $lastY }}</b> 写作跨度</span>
+    </div>
+  </section>
+
+  <!-- 写作足迹（GitHub 风格方块图，数据由 scripts/gen_contrib.py 生成） -->
+  {{ $c := (readFile "static/data/contrib.json") | transform.Unmarshal }}
+  <section class="card home-contrib">
+    <h2>写作足迹</h2>
+    <svg class="contrib-grid" viewBox="0 0 670 90" role="img" aria-label="写作足迹方块图">
+      {{ range $i, $col := $c.c }}
+        {{ $colStr := printf "%s" $col }}
+        <g transform="translate({{ mul $i 13 }} 0)">
+          {{ if eq $colStr "gap" }}
+            {{ range $j := seq 0 6 }}
+            <rect x="0" y="{{ mul $j 13 }}" width="10" height="10" rx="2" class="gap-cell"/>
+            {{ end }}
+            <title>{{ index $c.d $i }}</title>
+          {{ else }}
+            {{ range $j, $cell := split $colStr "," }}
+            <rect x="0" y="{{ mul $j 13 }}" width="10" height="10" rx="2" class="lv{{ $cell }}"/>
+            {{ end }}
+          {{ end }}
+        </g>
+      {{ end }}
+    </svg>
+    <div class="contrib-meta">
+      <span>共 {{ $c.total }} 篇</span>
+      <span>{{ $c.start }} ~ {{ $c.end }} · 活跃期每格 {{ $c.days }} 天</span>
+      <span class="legend">少 <span class="lg lv0"></span><span class="lg lv1"></span><span class="lg lv2"></span><span class="lg lv3"></span><span class="lg lv4"></span><span class="lg lv5"></span> 多</span>
+    </div>
+  </section>
+
+  <!-- 分类卡片 -->
+  <section class="home-cats">
+    <h2>文章分类</h2>
+    <div class="cat-grid">
+      {{ range .Site.Taxonomies.categories.ByCount }}
+      <a class="cat-card" href="{{ .Page.RelPermalink }}">
+        <span class="cat-name">{{ .Term }}</span>
+        <span class="cat-count">{{ .Count }} 篇</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+
+  <!-- 全部文章按年份分组 -->
+  <section class="home-archive">
+    <h2>全部文章</h2>
+    {{ range $pages.GroupByDate "2006" }}
+    <div class="year-block">
+      <h3>{{ .Key }}<span class="year-count">{{ len .Pages }} 篇</span></h3>
+      <ul class="year-list">
+        {{ range .Pages }}
+        <li>
+          <span class="date">{{ .Date.Format "01/02" }}</span>
+          <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </section>
+
+</main>
+
+{{/* 夜间模式切换逻辑（按钮只在主页） */}}
+<script>
+(function () {
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var icon = document.getElementById('theme-icon');
+  var root = document.documentElement;
+  function sync() {
+    icon.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+  }
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('wzy-theme', next); } catch (e) {}
+    sync();
+  });
+  sync();
+})();
+</script>
+
+{{ partial "footer.html" . }}
