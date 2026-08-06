@@ -1,1 +1,1 @@
-options(blogdown.ext = ".Rmd", blogdown.author = "ZhiYuan Wang")
+options(blogdown.ext = ".Rmd", blogdown.author = "王致远")
