@@ -3,26 +3,26 @@ title: "学习链接"
 date: "2019-01-01"
 ---
 
-<center>[谢益辉的博客](https://yihui.name/)</center>
+<p style="text-align:center"><a href="https://yihui.name/">谢益辉的博客</a></p>
 
-<center>[Rstudio Webinars](https://resources.rstudio.com/webinars)</center>
+<p style="text-align:center"><a href="https://resources.rstudio.com/webinars">Rstudio Webinars</a></p>
 
-<center>[bookdown书单-精华版](https://bookdown.org/)</center>
+<p style="text-align:center"><a href="https://bookdown.org/">bookdown书单-精华版</a></p>
 
-<center>[bookdown书单-完全版](https://bookdown.org/home/archive/)</center>
+<p style="text-align:center"><a href="https://bookdown.org/home/archive/">bookdown书单-完全版</a></p>
 
-<center>[Geocomputation with R](https://geocompr.robinlovelace.net/)</center>
+<p style="text-align:center"><a href="https://geocompr.robinlovelace.net/">Geocomputation with R</a></p>
 
-<center>[blogdown](https://bookdown.org/yihui/blogdown/)</center>
+<p style="text-align:center"><a href="https://bookdown.org/yihui/blogdown/">blogdown</a></p>
 
-<center>[bookdown](https://bookdown.org/yihui/bookdown/)</center>
+<p style="text-align:center"><a href="https://bookdown.org/yihui/bookdown/">bookdown</a></p>
 
-<center>[rmarkdown](https://bookdown.org/yihui/rmarkdown/)</center>
+<p style="text-align:center"><a href="https://bookdown.org/yihui/rmarkdown/">rmarkdown</a></p>
 
-<center>[R for Data Science](http://r4ds.had.co.nz/)</center>
+<p style="text-align:center"><a href="http://r4ds.had.co.nz/">R for Data Science</a></p>
 
-<center>[Advanced R](https://adv-r.hadley.nz/)</center>
+<p style="text-align:center"><a href="https://adv-r.hadley.nz/">Advanced R</a></p>
 
-<center>[统计之都](https://cosx.org/)</center>
+<p style="text-align:center"><a href="https://cosx.org/">统计之都</a></p>
 
-<center>[w3cschool](https://www.w3cschool.cn/)</center>
+<p style="text-align:center"><a href="https://www.w3cschool.cn/">w3cschool</a></p>
