@@ -13,5 +13,3 @@ RnwWeave: knitr
 LaTeX: pdfLaTeX
 
 BuildType: Website
-
-AutoKnit: Yes
