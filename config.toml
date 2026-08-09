@@ -20,26 +20,23 @@ buildFuture = true
 [[menu.main]]
     name = "主页"
     url = "/"
-    weight = 1
-[[menu.main]]
-    name = "关于我"
-    url = "/about/"
-    weight = 4
-[[menu.main]]
-    name = "分类"
-    url = "/categories/"
-    weight = 2
+    weight = 10
 [[menu.main]]
     name = "文章列表"
     url = "/archives/"
-    weight = 3
+    weight = 20
+[[menu.main]]
+    name = "关于我"
+    url = "/about/"
+    weight = 40
 [[menu.main]]
     name = "链接"
     url = "/friendly_links/"
-    weight = 5
+    weight = 50
 [[menu.main]]
     name = "订阅"
     url = "/index.xml"
+    weight = 60
 
 # 只保留分类 taxonomy，禁用标签（文章不用 tags，/tags/ 页面不再生成）
 [taxonomies]
