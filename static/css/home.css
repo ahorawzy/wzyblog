@@ -64,6 +64,15 @@
 .hero-stats .stat { font-size: .92em; color: var(--muted); }
 .hero-stats b { color: var(--accent); font-size: 1.15em; margin-right: .15em; }
 
+/* ---------- 写作足迹 + 箴言集 双栏 ---------- */
+.home-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6em;
+  align-items: stretch;
+}
+.home-split > .card { margin-bottom: 0; }
+
 /* ---------- 写作足迹方块图 ---------- */
 .home-contrib { overflow-x: auto; }
 .contrib-grid {
@@ -98,6 +107,48 @@
   stroke-width: 1;
   stroke-dasharray: 2 2;
 }
+
+/* ---------- 箴言集（主页右栏） ---------- */
+.home-aphorism { display: flex; flex-direction: column; }
+.home-aphorism blockquote {
+  margin: 0 0 1em;
+  padding: .7em 1.1em;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  font-size: .96em;
+  line-height: 1.75;
+  color: var(--text);
+  max-height: 5.35em;   /* 约 3 行内容；更长的引用出现细纵向滚动条，保证版面高度不随引用长度变化 */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--card-border) transparent;
+}
+.home-aphorism blockquote::-webkit-scrollbar { width: 6px; }
+.home-aphorism blockquote::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+.home-aphorism blockquote::-webkit-scrollbar-track { background: transparent; }
+.home-aphorism blockquote p { margin: 0; }
+.aphorism-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .4em 1em;
+  font-size: .85em;
+}
+.aphorism-meta a { color: var(--accent); text-decoration: none; }
+.aphorism-meta a:hover { text-decoration: underline; }
+#aphorism-next {
+  border: 1px solid var(--card-border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: .35em .95em;
+  font-size: .9em;
+  cursor: pointer;
+  transition: border-color .12s ease, color .12s ease;
+}
+#aphorism-next:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- 分类卡片 ---------- */
 .cat-grid {
@@ -185,7 +236,11 @@
   border-radius: 2px;
 }
 
-/* 窄屏：统计行与贡献图元信息纵向排布 */
+/* 窄屏：双栏变单栏；统计行与贡献图元信息纵向排布 */
+@media (max-width: 900px) {
+  .home-split { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 480px) {
   .hero-stats { flex-direction: column; gap: .3em; }
   .contrib-meta { flex-direction: column; align-items: flex-start; }

@@ -20,33 +20,52 @@
     </div>
   </section>
 
-  <!-- 写作足迹（GitHub 风格方块图，数据由 scripts/gen_contrib.py 生成） -->
+  <!-- 写作足迹（GitHub 风格方块图，数据由 scripts/gen_contrib.py 生成） + 箴言集（右栏） -->
   {{ $c := (readFile "static/data/contrib.json") | transform.Unmarshal }}
-  <section class="card home-contrib">
-    <h2>写作足迹</h2>
-    <svg class="contrib-grid" viewBox="0 0 670 90" role="img" aria-label="写作足迹方块图">
-      {{ range $i, $col := $c.c }}
-        {{ $colStr := printf "%s" $col }}
-        <g transform="translate({{ mul $i 13 }} 0)">
-          {{ if eq $colStr "gap" }}
-            {{ range $j := seq 0 6 }}
-            <rect x="0" y="{{ mul $j 13 }}" width="10" height="10" rx="2" class="gap-cell"/>
+  {{ $aphorism := index (where .Site.RegularPages "Title" "箴言集") 0 }}
+  {{ $quotes := slice }}
+  {{ if $aphorism }}
+    {{ range findRE `<blockquote>[\s\S]*?</blockquote>` $aphorism.RawContent }}
+      {{ $quotes = $quotes | append (replaceRE `<blockquote>|</blockquote>` "" .) }}
+    {{ end }}
+  {{ end }}
+  <section class="home-split">
+    <section class="card home-contrib">
+      <h2>写作足迹</h2>
+      <svg class="contrib-grid" viewBox="0 0 670 90" role="img" aria-label="写作足迹方块图">
+        {{ range $i, $col := $c.c }}
+          {{ $colStr := printf "%s" $col }}
+          <g transform="translate({{ mul $i 13 }} 0)">
+            {{ if eq $colStr "gap" }}
+              {{ range $j := seq 0 6 }}
+              <rect x="0" y="{{ mul $j 13 }}" width="10" height="10" rx="2" class="gap-cell"/>
+              {{ end }}
+              <title>{{ index $c.d $i }}</title>
+            {{ else }}
+              {{ range $j, $cell := split $colStr "," }}
+              <rect x="0" y="{{ mul $j 13 }}" width="10" height="10" rx="2" class="lv{{ $cell }}"/>
+              {{ end }}
             {{ end }}
-            <title>{{ index $c.d $i }}</title>
-          {{ else }}
-            {{ range $j, $cell := split $colStr "," }}
-            <rect x="0" y="{{ mul $j 13 }}" width="10" height="10" rx="2" class="lv{{ $cell }}"/>
-            {{ end }}
-          {{ end }}
-        </g>
-      {{ end }}
-    </svg>
-    <div class="contrib-meta">
-      <span>共 {{ $c.total }} 篇</span>
-      <span>{{ $c.start }} ~ {{ $c.end }} · 活跃期每格 {{ $c.days }} 天</span>
-      <span class="legend">少 <span class="lg lv0"></span><span class="lg lv1"></span><span class="lg lv2"></span><span class="lg lv3"></span><span class="lg lv4"></span><span class="lg lv5"></span> 多</span>
-    </div>
+          </g>
+        {{ end }}
+      </svg>
+      <div class="contrib-meta">
+        <span>共 {{ $c.total }} 篇</span>
+        <span>{{ $c.start }} ~ {{ $c.end }} · 活跃期每格 {{ $c.days }} 天</span>
+        <span class="legend">少 <span class="lg lv0"></span><span class="lg lv1"></span><span class="lg lv2"></span><span class="lg lv3"></span><span class="lg lv4"></span><span class="lg lv5"></span> 多</span>
+      </div>
+    </section>
+
+    <section class="card home-aphorism">
+      <h2>箴言集</h2>
+      <blockquote id="aphorism"></blockquote>
+      <div class="aphorism-meta">
+        <button id="aphorism-next" type="button">换一条</button>
+        {{ if $aphorism }}<a href="{{ $aphorism.RelPermalink }}">查看全部</a>{{ end }}
+      </div>
+    </section>
   </section>
+  <script id="aphorisms-data" type="application/json">{{ $quotes | jsonify | safeJS }}</script>
 
   <!-- 分类卡片 -->
   <section class="home-cats">
@@ -90,6 +109,28 @@
     sync();
   });
   sync();
+})();
+</script>
+
+{{/* 箴言集随机显示（每次刷新随机一条，可点"换一条"） */}}
+<script>
+(function () {
+  var box = document.getElementById('aphorism');
+  var btn = document.getElementById('aphorism-next');
+  var dataEl = document.getElementById('aphorisms-data');
+  if (!box || !dataEl) return;
+  var quotes = [];
+  try { quotes = JSON.parse(dataEl.textContent); } catch (e) {}
+  if (!quotes.length) { box.textContent = '暂无箴言。'; return; }
+  var cur = -1;
+  function show() {
+    var i;
+    do { i = Math.floor(Math.random() * quotes.length); } while (quotes.length > 1 && i === cur);
+    cur = i;
+    box.innerHTML = quotes[i].trim();
+  }
+  show();
+  if (btn) btn.addEventListener('click', show);
 })();
 </script>
 
