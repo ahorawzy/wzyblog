@@ -14,7 +14,7 @@
   } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
 })();
 </script>
-{{/* 主页专用样式：仅首页加载（layouts/index.html 使用） */}}
-{{ if .IsHome }}
+{{/* 主页/文章列表页样式：仅这两类页面加载（layouts/index.html、layouts/archives/single.html 使用） */}}
+{{ if or .IsHome (eq .Type "archives") }}
 <link rel="stylesheet" href="{{ "/css/home.css" | relURL }}">
 {{ end }}

@@ -124,7 +124,7 @@
 .cat-name { display: block; font-weight: 600; color: var(--text); }
 .cat-count { display: block; font-size: .82em; color: var(--accent); margin-top: .25em; }
 
-/* ---------- 全部文章按年份分组 ---------- */
+/* ---------- 全部文章按年份分组（主页已移除，文章列表 /archives/ 复用） ---------- */
 .year-block { margin-bottom: 1.1em; }
 .year-block h3 {
   font-size: 1.02em;
@@ -139,6 +139,51 @@
 .year-list .date { color: var(--muted); margin-right: .8em; font-size: .9em; font-family: monospace; }
 .year-list a { color: var(--accent); text-decoration: none; }
 .year-list a:hover { text-decoration: underline; }
+
+/* ---------- 文章列表页 /archives/ ---------- */
+.archive .archive-title {
+  font-size: 1.5em;
+  margin: .2em 0 .5em;
+  color: var(--text);
+}
+.archive .archive-total {
+  color: var(--muted);
+  font-size: .92em;
+  margin: 0 0 1.2em;
+}
+.archive .archive-total b { color: var(--accent); }
+
+/* ---------- 全文搜索（主页） ---------- */
+.search-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .7em 1em;
+  font-size: 1em;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius, 10px);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.search-status { margin-top: .8em; font-size: .88em; color: var(--muted); }
+.search-results { list-style: none; margin: .9em 0 0; padding: 0; }
+.search-item { padding: .7em 0; border-bottom: 1px dashed var(--hr-color); }
+.search-item:last-child { border-bottom: none; }
+.search-title { font-weight: 600; color: var(--accent); text-decoration: none; }
+.search-title:hover { text-decoration: underline; }
+.search-meta { font-size: .82em; color: var(--muted); margin: .2em 0; }
+.search-snippet { font-size: .9em; color: var(--text); line-height: 1.5; }
+.search-snippet mark {
+  background: #ffe58f;
+  color: #222;
+  padding: 0 1px;
+  border-radius: 2px;
+}
 
 /* 窄屏：统计行与贡献图元信息纵向排布 */
 @media (max-width: 480px) {

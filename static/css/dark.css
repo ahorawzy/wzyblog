@@ -136,3 +136,9 @@
 [data-theme="dark"] .MathJax_Display,
 [data-theme="dark"] mjx-container,
 [data-theme="dark"] mjx-math { color: var(--text); }
+
+/* ---------- 主页搜索高亮暗色 ---------- */
+[data-theme="dark"] .search-snippet mark {
+  background: #b4881f;
+  color: #fff;
+}

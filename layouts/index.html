@@ -61,22 +61,14 @@
     </div>
   </section>
 
-  <!-- 全部文章按年份分组 -->
-  <section class="home-archive">
-    <h2>全部文章</h2>
-    {{ range $pages.GroupByDate "2006" }}
-    <div class="year-block">
-      <h3>{{ .Key }}<span class="year-count">{{ len .Pages }} 篇</span></h3>
-      <ul class="year-list">
-        {{ range .Pages }}
-        <li>
-          <span class="date">{{ .Date.Format "01/02" }}</span>
-          <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
-        </li>
-        {{ end }}
-      </ul>
+  <!-- 全文搜索：按正文内容（非仅标题）模糊匹配，索引由 Hugo 构建时生成 -->
+  <section class="card home-search">
+    <h2>搜索文章</h2>
+    <div class="search-box">
+      <input type="search" id="search-input" placeholder="输入关键词，检索全部文章正文…" autocomplete="off" spellcheck="false">
     </div>
-    {{ end }}
+    <div id="search-status" class="search-status" hidden></div>
+    <ul id="search-results" class="search-results" hidden></ul>
   </section>
 
 </main>
@@ -100,5 +92,9 @@
   sync();
 })();
 </script>
+
+{{/* 全文搜索脚本（主页专用） */}}
+<span id="search-index-url" data-url="{{ "/searchindex.json" | relURL }}" hidden></span>
+<script src="{{ "/js/search.js" | relURL }}"></script>
 
 {{ partial "footer.html" . }}

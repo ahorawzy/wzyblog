@@ -9,6 +9,10 @@ ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$","\\.knit\\.md$","\\.utf8\\.
 enableEmoji = true
 hasCJKLanguage = true
 
+# 构建时也渲染日期在"未来"的文章（Netlify 服务器用 UTC 时区，
+# 北京时间早晨 push 的文章 UTC 日期尚未到达，默认 buildFuture=false 会被静默跳过）
+buildFuture = true
+
 [permalinks]
     post = "/post/:year/:month/:day/:slug/"
     note = "/note/:year/:month/:day/:slug/"
@@ -25,6 +29,10 @@ hasCJKLanguage = true
     name = "分类"
     url = "/categories/"
     weight = 2
+[[menu.main]]
+    name = "文章列表"
+    url = "/archives/"
+    weight = 3
 [[menu.main]]
     name = "链接"
     url = "/friendly_links/"
@@ -62,6 +70,16 @@ hasCJKLanguage = true
 # goldmark允许markdown内原生HTML（解决Raw HTML omitted警告，链接/首页html标签正常显示）
 [markup.goldmark.renderer]
   unsafe = true
+
+# 搜索索引：主页额外输出 searchindex.json（每篇文章的正文纯文本，供前端按内容模糊检索）
+[outputFormats]
+    [outputFormats.searchindex]
+        mediaType = "application/json"
+        baseName = "searchindex"
+        isPlainText = true
+
+[outputs]
+    home = ["HTML", "searchindex"]
 
 # 屏蔽相关警告日志（可选）
 ignoreLogs = ['warning-goldmark-raw-html']

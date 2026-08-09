@@ -1,0 +1,16 @@
+[
+{{- range $i, $p := (where .Site.RegularPages "Section" "!=" "") }}
+{{- $html := $p.Content }}
+{{- $html = replaceRE "(?s)<script[^>]*>.*?</script>" " " $html }}
+{{- $html = replaceRE "(?s)<style[^>]*>.*?</style>" " " $html }}
+{{- $text := ($html | plainify) | replaceRE "\\s+" " " }}
+{{- if $i }},{{ end }}
+{
+  "title": {{ $p.Title | jsonify }},
+  "url": {{ $p.RelPermalink | jsonify }},
+  "date": "{{ $p.Date.Format "2006-01-02" }}",
+  "categories": {{ with $p.Params.categories }}{{ . | jsonify }}{{ else }}[]{{ end }},
+  "text": {{ $text | jsonify }}
+}
+{{- end }}
+]
