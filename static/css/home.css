@@ -45,24 +45,25 @@
 }
 .theme-toggle:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-/* ---------- 个人横幅 ---------- */
-.home-hero { text-align: center; }
-.home-hero .hero-content { margin-bottom: .6em; }
+/* ---------- 个人横幅（头像 + 致远随笔 + 统计行） ---------- */
+.home-hero { text-align: center; padding: .75em 1.6em; }   /* 比通用 .card 的 1.4em 紧凑 */
+.home-hero .hero-content { margin-bottom: .15em; }
 .home-hero .hero-content img {
   float: none !important;      /* 覆盖 _index.markdown 内联的 float:right */
   display: block;
-  margin: 0 auto .6em;
-  max-width: 110px;
+  margin: 0 auto .2em;
+  max-width: 72px;
   border-radius: 50%;
   box-shadow: 0 2px 8px rgba(0,0,0,.14);
 }
-.home-hero h1 { text-align: center; margin: .2em 0; font-size: 1.6em; }
+.home-hero h1 { text-align: center; margin: 0; font-size: 1.2em; }
 .hero-stats {
   display: flex; justify-content: center;
-  gap: .6em 2.2em; flex-wrap: wrap;
+  gap: .6em 1.8em; flex-wrap: wrap;
+  margin-top: .1em;
 }
-.hero-stats .stat { font-size: .92em; color: var(--muted); }
-.hero-stats b { color: var(--accent); font-size: 1.15em; margin-right: .15em; }
+.hero-stats .stat { font-size: .85em; color: var(--muted); }
+.hero-stats b { color: var(--accent); font-size: 1em; margin-right: .15em; }
 
 /* ---------- 写作足迹 + 箴言集 双栏 ---------- */
 .home-split {
@@ -70,6 +71,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 1.6em;
   align-items: stretch;
+  margin-bottom: 1.2em;         /* 与下方"文章分类"拉开 */
 }
 .home-split > .card { margin-bottom: 0; }
 
@@ -151,6 +153,7 @@
 #aphorism-next:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- 分类卡片 ---------- */
+.home-cats { margin-bottom: 1.2em; }   /* 与下方"搜索文章"拉开 */
 .cat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
