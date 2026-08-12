@@ -68,10 +68,20 @@
   <script id="aphorisms-data" type="application/json">{{ $quotes | jsonify | safeJS }}</script>
 
   <!-- 分类卡片 -->
+  {{/* "大事记"固定显示在原"北交时期"的位置（按文章数降序的第 6 位） */}}
+  {{ $cats := .Site.Taxonomies.categories.ByCount }}
+  {{ $pinnedTerm := "大事记" }}
+  {{ $pinned := where $cats "Term" $pinnedTerm }}
+  {{ $rest := where $cats "Term" "ne" $pinnedTerm }}
+  {{ $ordered := slice }}
+  {{ range $i, $c := $rest }}
+    {{ if and (eq $i 5) (gt (len $pinned) 0) }}{{ $ordered = $ordered | append (index $pinned 0) }}{{ end }}
+    {{ $ordered = $ordered | append $c }}
+  {{ end }}
   <section class="home-cats">
     <h2>文章分类</h2>
     <div class="cat-grid">
-      {{ range .Site.Taxonomies.categories.ByCount }}
+      {{ range $ordered }}
       <a class="cat-card" href="{{ .Page.RelPermalink }}">
         <span class="cat-name">{{ .Term }}</span>
         <span class="cat-count">{{ .Count }} 篇</span>
