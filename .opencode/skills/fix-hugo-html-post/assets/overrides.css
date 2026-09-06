@@ -1,0 +1,51 @@
+<style>
+/* wzy overrides for a full standalone HTML post: left sticky TOC + centered reading column */
+body { max-width: 1700px !important; }
+.container-fluid.main-container,
+div.main-container { max-width: 1700px !important; }
+.main-container > .row,
+div.main-container > .row {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.main-container .col-xs-12.col-sm-4.col-md-3 {
+  float: none !important;
+  width: 300px !important;
+  max-width: 300px !important;
+  flex: 0 0 300px !important;
+  padding: 0 20px 0 0 !important;
+}
+.main-container .tocify,
+div.tocify,
+#TOC.tocify {
+  position: sticky !important;
+  top: 1rem;
+  width: 100% !important;
+  max-width: none !important;
+  max-height: 88vh !important;
+  margin: 0 !important;
+  overflow-y: auto;
+}
+.main-container .toc-content,
+div.toc-content {
+  float: none !important;
+  width: auto !important;
+  flex: 1 1 720px !important;
+  max-width: 1000px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+}
+.main-container .row::before,
+.main-container .row::after { display: none !important; }
+@media (max-width: 900px) {
+  .main-container > .row { flex-direction: column; }
+  .main-container .col-xs-12.col-sm-4.col-md-3 {
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+  }
+}
+</style>
