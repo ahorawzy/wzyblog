@@ -1,20 +1,31 @@
-{{/* highlight.js 样式：原 cdn.bootcss.com 已停运，改用 cdnjs */}}
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
+{{/* highlight.js 11 样式：亮/暗两套，由 site.js 按主题切换（media 属性） */}}
+<link id="hl-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<link id="hl-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="not all">
 {{/* 夜间模式：变量与全站暗色覆盖（必须先于 home.css 加载） */}}
 <link rel="stylesheet" href="{{ "/css/dark.css" | relURL }}">
-{{/* 防闪烁：CSS 生效前恢复用户主题偏好（全站生效） */}}
+{{/* 防闪烁：CSS 生效前恢复用户主题偏好（全站生效），并同步代码高亮配色 */}}
 <script>
 (function () {
+  var t;
   try {
-    var t = localStorage.getItem('wzy-theme');
+    t = localStorage.getItem('wzy-theme');
     if (t !== 'dark' && t !== 'light') {
       t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    document.documentElement.setAttribute('data-theme', t);
-  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+  } catch (e) { t = 'light'; }
+  document.documentElement.setAttribute('data-theme', t);
+  var l = document.getElementById('hl-light'), d = document.getElementById('hl-dark');
+  if (l) l.media = t === 'dark' ? 'not all' : 'all';
+  if (d) d.media = t === 'dark' ? 'all' : 'not all';
 })();
 </script>
+{{/* 字体：霞鹜文楷（标题/引文）与 JetBrains Mono（代码），非阻塞加载，失败自动回退系统字体 */}}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css" media="print" onload="this.media='all'">
 {{/* 主页/文章列表页样式：仅这两类页面加载（layouts/index.html、layouts/archives/single.html 使用） */}}
 {{ if or .IsHome (eq .Type "archives") }}
 <link rel="stylesheet" href="{{ "/css/home.css" | relURL }}">
 {{ end }}
+{{/* 全站增强样式（导航、文章页、代码块、目录等），最后加载以覆盖主题 */}}
+<link rel="stylesheet" href="{{ "/css/site.css" | relURL }}">

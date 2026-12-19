@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{- $title := cond .IsHome site.Title (printf "%s | %s" (.Title | plainify) site.Title) }}
+    {{- $desc := site.Params.description }}
+    {{- if and .IsPage (not .IsHome) }}
+      {{- with .Params.description }}{{ $desc = . }}{{ else }}
+        {{- $s := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | truncate 140 }}
+        {{- if $s }}{{ $desc = $s }}{{ end }}
+      {{- end }}
+    {{- end }}
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $desc }}">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="icon" href="{{ "/logo.png" | relURL }}" type="image/png">
+    {{ with site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:title" content="{{ .Title | plainify }}">
+    <meta property="og:description" content="{{ $desc }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:type" content="{{ cond (and .IsPage (not .IsHome)) "article" "website" }}">
+    <meta property="og:image" content="{{ "/logo.png" | absURL }}">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="{{ "/css/style.css" | relURL }}" />
+    <link rel="stylesheet" href="{{ "/css/fonts.css" | relURL }}" />
+    {{ partial "head_custom.html" . }}
+  </head>
+
+  <body data-kind="{{ .Kind }}" data-section="{{ .Section }}">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <div id="reading-progress" aria-hidden="true"></div>
+    {{- $cur := .RelPermalink }}
+    {{- $sec := .Section }}
+    <header class="site-header">
+      <nav class="site-nav" aria-label="主导航">
+        <ul class="menu">
+          {{ range site.Menus.main }}
+          {{- $active := or (eq $cur .URL) (and (ne .URL "/") (hasPrefix $cur .URL)) (and (eq .URL "/archives/") (eq $sec "post")) }}
+          <li><a href="{{ .URL | relURL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </header>
+    <span id="main-content"></span>

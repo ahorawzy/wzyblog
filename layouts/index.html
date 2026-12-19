@@ -1,9 +1,5 @@
 {{ partial "header.html" . }}
 
-<button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换夜间模式" title="切换夜间模式">
-  <span id="theme-icon">🌙</span>
-</button>
-
 <main class="home">
 
   <!-- 个人横幅 -->
@@ -67,6 +63,22 @@
   </section>
   <script id="aphorisms-data" type="application/json">{{ $quotes | jsonify | safeJS }}</script>
 
+  <!-- 最近更新 -->
+  {{ $recent := first 8 ((where .Site.RegularPages "Section" "post").ByDate.Reverse) }}
+  <section class="card home-recent">
+    <h2>最近更新</h2>
+    <ul class="recent-list">
+      {{ range $recent }}
+      <li>
+        <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+        {{ with .Params.categories }}{{ range first 1 . }}<span class="recent-cat">{{ . }}</span>{{ end }}{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    <p class="recent-more"><a href="{{ "/archives/" | relURL }}">查看全部文章 →</a></p>
+  </section>
+
   <!-- 分类卡片 -->
   {{/* "大事记"固定显示在原"北交时期"的位置（按文章数降序的第 6 位） */}}
   {{ $cats := .Site.Taxonomies.categories.ByCount }}
@@ -94,33 +106,13 @@
   <section class="card home-search">
     <h2>搜索文章</h2>
     <div class="search-box">
-      <input type="search" id="search-input" placeholder="输入关键词，检索全部文章正文…" autocomplete="off" spellcheck="false">
+      <input type="search" id="search-input" placeholder="输入关键词，检索全部文章正文…" autocomplete="off" spellcheck="false" aria-label="搜索文章">
     </div>
     <div id="search-status" class="search-status" hidden></div>
     <ul id="search-results" class="search-results" hidden></ul>
   </section>
 
 </main>
-
-{{/* 夜间模式切换逻辑（按钮只在主页） */}}
-<script>
-(function () {
-  var btn = document.getElementById('theme-toggle');
-  if (!btn) return;
-  var icon = document.getElementById('theme-icon');
-  var root = document.documentElement;
-  function sync() {
-    icon.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
-  }
-  btn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('wzy-theme', next); } catch (e) {}
-    sync();
-  });
-  sync();
-})();
-</script>
 
 {{/* 箴言集随机显示（每次刷新随机一条，可点"换一条"） */}}
 <script>

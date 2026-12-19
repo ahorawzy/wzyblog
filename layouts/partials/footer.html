@@ -1,0 +1,11 @@
+  <footer class="site-footer">
+  {{ partial "foot_custom.html" . }}
+  {{ with site.Params.footer }}
+  <hr/>
+  {{ . | markdownify }}
+  {{ end }}
+  </footer>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>↑</button>
+  <script src="{{ "/js/site.js" | relURL }}"></script>
+  </body>
+</html>

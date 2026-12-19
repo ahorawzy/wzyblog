@@ -1,0 +1,65 @@
+{{ partial "header.html" . }}
+
+{{ $isPost := eq .Section "post" }}
+<article class="post{{ if $isPost }} post--post{{ end }}">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title | markdownify }}</h1>
+    {{ if $isPost }}
+    <div class="post-meta">
+      {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 1 月 2 日" }}</time>{{ end }}
+      {{ with .Params.author }}<span class="post-author">{{ . }}</span>{{ end }}
+      <span class="post-reading">约 {{ .ReadingTime }} 分钟读完</span>
+      {{ with .Params.categories }}
+      <span class="post-cats">
+        {{ range . }}<a class="cat-chip" href="{{ printf "/categories/%s/" (. | urlize) | relURL }}">{{ . }}</a>{{ end }}
+      </span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  <main class="{{ if $isPost }}article-body{{ else }}page-body{{ end }}">
+    {{ replace .Content "<img " "<img loading=\"lazy\" decoding=\"async\" " | safeHTML }}
+  </main>
+
+  {{ if $isPost }}
+  {{/* 上一篇 / 下一篇：按日期升序排列后取相邻文章 */}}
+  {{ $all := (where site.RegularPages "Section" "post").ByDate }}
+  {{ $prev := false }}{{ $next := false }}
+  {{ range $i, $p := $all }}
+    {{ if eq $p.RelPermalink $.RelPermalink }}
+      {{ if gt $i 0 }}{{ $prev = index $all (sub $i 1) }}{{ end }}
+      {{ if lt (add $i 1) (len $all) }}{{ $next = index $all (add $i 1) }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if or $prev $next }}
+  <nav class="post-nav" aria-label="文章导航">
+    {{ with $prev }}<a class="post-nav-prev" href="{{ .RelPermalink }}" rel="prev"><span class="post-nav-label">← 上一篇</span><span class="post-nav-title">{{ .Title | markdownify }}</span></a>{{ else }}<span></span>{{ end }}
+    {{ with $next }}<a class="post-nav-next" href="{{ .RelPermalink }}" rel="next"><span class="post-nav-label">下一篇 →</span><span class="post-nav-title">{{ .Title | markdownify }}</span></a>{{ else }}<span></span>{{ end }}
+  </nav>
+  {{ end }}
+
+  {{/* 相关文章：同分类下最近的其他文章 */}}
+  {{ with .Params.categories }}
+    {{ $cats := . }}
+    {{ $related := slice }}
+    {{ range (where site.RegularPages "Section" "post").ByDate.Reverse }}
+      {{ if and (ne .RelPermalink $.RelPermalink) (and .Params.categories (gt (len (intersect $cats .Params.categories)) 0)) (lt (len $related) 5) }}
+        {{ $related = $related | append . }}
+      {{ end }}
+    {{ end }}
+    {{ if $related }}
+    <aside class="post-related">
+      <h2>相关文章</h2>
+      <ul>
+        {{ range $related }}
+        <li><time class="date">{{ .Date.Format "2006/01/02" }}</time><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></li>
+        {{ end }}
+      </ul>
+    </aside>
+    {{ end }}
+  {{ end }}
+  {{ end }}
+</article>
+
+{{ partial "footer.html" . }}
