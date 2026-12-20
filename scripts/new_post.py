@@ -3,7 +3,8 @@
 
 用法：双击项目根目录的「新建文章.bat」，或：
     python scripts/new_post.py "文章标题"
-slug 由标题自动转拼音生成（需要 pypinyin：pip install pypinyin），可手动修改。
+slug 由标题经本地离线翻译成英文生成（pip install argostranslate，首次会下载模型），
+失败时退回拼音（pypinyin），可手动修改。
 """
 import os
 import re
@@ -17,13 +18,46 @@ AUTHOR = "王致远"
 MAX_SLUG = 40
 
 
+STOP_WORDS = {"a", "an", "the", "of", "to", "is", "are", "and", "in", "on", "for"}
+
+
+def translate_local(title):
+    """本地离线翻译中文 -> 英文（argostranslate）。首次使用会下载一次语言包。"""
+    # 新版 torch 默认 weights_only=True，会导致 argos 自带的 stanza 分词模型加载失败
+    import torch
+    _load = torch.load
+    torch.load = lambda *a, **k: _load(*a, **{**k, "weights_only": False})
+    import argostranslate.package as pkg
+    import argostranslate.translate as tr
+
+    def has_model():
+        langs = {l.code: l for l in tr.get_installed_languages()}
+        z, e = langs.get("zh"), langs.get("en")
+        return bool(z and e and z.get_translation(e))
+
+    if not has_model():
+        print("首次使用：正在下载 zh→en 翻译模型（约 100MB，仅一次）...")
+        pkg.update_package_index()
+        p = next(p for p in pkg.get_available_packages()
+                 if p.from_code == "zh" and p.to_code == "en")
+        pkg.install_from_path(p.download())
+    return tr.translate(title, "zh", "en")
+
+
 def make_slug(title):
-    try:
-        from pypinyin import lazy_pinyin
-        text = "-".join(lazy_pinyin(title))
-    except ImportError:
-        print("（未安装 pypinyin，无法转拼音：pip install pypinyin）")
-        text = title
+    text = title
+    if re.search(r"[\u4e00-\u9fff]", title):
+        try:
+            text = translate_local(title)
+            words = [w for w in re.split(r"[^a-zA-Z0-9]+", text.lower()) if w]
+            text = "-".join(w for w in words if w not in STOP_WORDS) or "-".join(words)
+        except Exception as e:  # 未安装 / 下载失败时退回拼音
+            print(f"（本地翻译不可用：{e.__class__.__name__}，退回拼音；可 pip install argostranslate）")
+            try:
+                from pypinyin import lazy_pinyin
+                text = "-".join(lazy_pinyin(title))
+            except ImportError:
+                pass
     text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
     if len(text) > MAX_SLUG:
         text = text[:MAX_SLUG].rsplit("-", 1)[0] or text[:MAX_SLUG]
